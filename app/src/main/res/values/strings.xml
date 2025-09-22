@@ -1,3 +1,44 @@
 <resources>
     <string name="app_name">LegacyNavigationExample</string>
+
+    <!-- MainActivity strings -->
+    <string name="main_title">Legacy Navigation Example</string>
+    <string name="normal_navigation_title">Normal Navigation</string>
+    <string name="deep_link_testing_title">Deep Link Testing</string>
+    <string name="deep_link_description">These buttons simulate deep links from external apps:</string>
+    <string name="url_scheme_info">URL Scheme: legacynavigation://example.com/[path]</string>
+    <string name="btn_activity_a_java">Activity A (Java)</string>
+    <string name="btn_activity_b_kotlin">Activity B (Kotlin)</string>
+    <string name="btn_deeplink_a1">Deep Link: Activity A → Fragment A1</string>
+    <string name="btn_deeplink_a2">Deep Link: Activity A → Fragment A2</string>
+    <string name="btn_deeplink_b1">Deep Link: Activity B → Fragment B1</string>
+    <string name="btn_deeplink_b2">Deep Link: Activity B → Fragment B2</string>
+
+    <!-- Activity A strings -->
+    <string name="activity_a_title">Activity A (Java) - Legacy Navigation Example</string>
+    <string name="btn_fragment_a1">Fragment A1</string>
+    <string name="btn_fragment_a2">Fragment A2</string>
+    <string name="btn_go_to_activity_b">Go to Activity B</string>
+
+    <!-- Activity B strings -->
+    <string name="activity_b_title">Activity B (Kotlin) - Legacy Navigation Example</string>
+    <string name="btn_fragment_b1">Fragment B1</string>
+    <string name="btn_fragment_b2">Fragment B2</string>
+    <string name="btn_go_to_activity_a">Go to Activity A</string>
+
+    <!-- Fragment A1 strings -->
+    <string name="fragment_a1_title">Fragment A1</string>
+    <string name="fragment_a1_deeplink_path">Deep link path: /activity_a/fragment_a1</string>
+
+    <!-- Fragment A2 strings -->
+    <string name="fragment_a2_title">Fragment A2</string>
+    <string name="fragment_a2_deeplink_path">Deep link path: /activity_a/fragment_a2</string>
+
+    <!-- Fragment B1 strings -->
+    <string name="fragment_b1_title">Fragment B1</string>
+    <string name="fragment_b1_deeplink_path">Deep link path: /activity_b/fragment_b1</string>
+
+    <!-- Fragment B2 strings -->
+    <string name="fragment_b2_title">Fragment B2</string>
+    <string name="fragment_b2_deeplink_path">Deep link path: /activity_b/fragment_b2</string>
 </resources>
