@@ -17,6 +17,7 @@ public class ActivityA extends AppCompatActivity implements DeeplinkHandler {
     private static final String FRAGMENT_TAG_A2 = "fragment_a2";
 
     private DeeplinkHelper deeplinkHelper;
+    private final RouterA router = new RouterA();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,7 +32,7 @@ public class ActivityA extends AppCompatActivity implements DeeplinkHandler {
 
         // Load default fragment if no fragment is currently shown
         if (savedInstanceState == null) {
-            loadFragment(new FragmentA1(), FRAGMENT_TAG_A1);
+            router.loadFragment(getSupportFragmentManager(), new FragmentA1(), FRAGMENT_TAG_A1);
         }
     }
 
@@ -40,20 +41,12 @@ public class ActivityA extends AppCompatActivity implements DeeplinkHandler {
         Button btnA2 = findViewById(R.id.btn_fragment_a2);
         Button btnActivityB = findViewById(R.id.btn_activity_b);
 
-        btnA1.setOnClickListener(v -> loadFragment(new FragmentA1(), FRAGMENT_TAG_A1));
-        btnA2.setOnClickListener(v -> loadFragment(new FragmentA2(), FRAGMENT_TAG_A2));
+        btnA1.setOnClickListener(v -> router.loadFragment(getSupportFragmentManager(), new FragmentA1(), FRAGMENT_TAG_A1));
+        btnA2.setOnClickListener(v -> router.loadFragment(getSupportFragmentManager(), new FragmentA2(), FRAGMENT_TAG_A2));
         btnActivityB.setOnClickListener(v -> {
             Intent intent = new Intent(this, ActivityB.class);
             startActivity(intent);
         });
-    }
-
-    private void loadFragment(Fragment fragment, String tag) {
-        FragmentManager fragmentManager = getSupportFragmentManager();
-        FragmentTransaction transaction = fragmentManager.beginTransaction();
-        transaction.replace(R.id.fragment_container, fragment, tag);
-        transaction.addToBackStack(tag);
-        transaction.commit();
     }
 
     // DeeplinkHandler interface implementations
@@ -65,12 +58,12 @@ public class ActivityA extends AppCompatActivity implements DeeplinkHandler {
 
     @Override
     public void navigateToActivityAFragmentA1() {
-        loadFragment(new FragmentA1(), FRAGMENT_TAG_A1);
+        router.loadFragment(getSupportFragmentManager(), new FragmentA1(), FRAGMENT_TAG_A1);
     }
 
     @Override
     public void navigateToActivityAFragmentA2() {
-        loadFragment(new FragmentA2(), FRAGMENT_TAG_A2);
+        router.loadFragment(getSupportFragmentManager(), new FragmentA2(), FRAGMENT_TAG_A2);
     }
 
     @Override
