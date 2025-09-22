@@ -12,7 +12,7 @@
     <string name="btn_deeplink_a1">Deep Link: Activity A → Fragment A1</string>
     <string name="btn_deeplink_a2">Deep Link: Activity A → Fragment A2</string>
     <string name="btn_deeplink_b1">Deep Link: Activity B → Fragment B1</string>
-    <string name="btn_deeplink_b2">Deep Link: Activity B → Fragment B2</string>
+    <string name="btn_deeplink_b2">Deep Link: Activity B/Fragment B2 → Activity A/Fragment A2</string>
 
     <!-- Activity A strings -->
     <string name="activity_a_title">Activity A (Java) - Legacy Navigation Example</string>

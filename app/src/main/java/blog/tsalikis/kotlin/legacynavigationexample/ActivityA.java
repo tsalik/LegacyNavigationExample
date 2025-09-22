@@ -11,18 +11,23 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
-public class ActivityA extends AppCompatActivity {
+public class ActivityA extends AppCompatActivity implements DeeplinkHandler {
 
     private static final String FRAGMENT_TAG_A1 = "fragment_a1";
     private static final String FRAGMENT_TAG_A2 = "fragment_a2";
+
+    private DeeplinkHelper deeplinkHelper;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_a);
 
+        // Initialize DeeplinkHelper
+        deeplinkHelper = new DeeplinkHelper(this, this);
+
         setupButtons();
-        handleDeepLink();
+        deeplinkHelper.handleDeepLink(getIntent());
 
         // Load default fragment if no fragment is currently shown
         if (savedInstanceState == null) {
@@ -51,37 +56,49 @@ public class ActivityA extends AppCompatActivity {
         transaction.commit();
     }
 
-    private void handleDeepLink() {
-        Intent intent = getIntent();
-        Uri data = intent.getData();
+    // DeeplinkHandler interface implementations
+    @Override
+    public void navigateToActivityA() {
+        // Already in Activity A, no action needed
+        Toast.makeText(this, "Already in Activity A", Toast.LENGTH_SHORT).show();
+    }
 
-        if (data != null) {
-            String path = data.getPath();
-            Toast.makeText(this, "Deep link received: " + data.toString(), Toast.LENGTH_LONG).show();
+    @Override
+    public void navigateToActivityAFragmentA1() {
+        loadFragment(new FragmentA1(), FRAGMENT_TAG_A1);
+    }
 
-            if (path != null) {
-                switch (path) {
-                    case "/activity_a":
-                        // Already in Activity A
-                        break;
-                    case "/activity_a/fragment_a1":
-                        loadFragment(new FragmentA1(), FRAGMENT_TAG_A1);
-                        break;
-                    case "/activity_a/fragment_a2":
-                        loadFragment(new FragmentA2(), FRAGMENT_TAG_A2);
-                        break;
-                    default:
-                        Toast.makeText(this, "Unknown deep link path: " + path, Toast.LENGTH_SHORT).show();
-                        break;
-                }
-            }
-        }
+    @Override
+    public void navigateToActivityAFragmentA2() {
+        loadFragment(new FragmentA2(), FRAGMENT_TAG_A2);
+    }
+
+    @Override
+    public void navigateToActivityB() {
+        Intent intent = new Intent(this, ActivityB.class);
+        startActivity(intent);
+    }
+
+    @Override
+    public void navigateToActivityBFragmentB1() {
+        Intent intent = new Intent(this, ActivityB.class);
+        Uri deepLinkUri = Uri.parse("legacynavigation://example.com/activity_b/fragment_b1");
+        intent.setData(deepLinkUri);
+        startActivity(intent);
+    }
+
+    @Override
+    public void navigateToActivityBFragmentB2() {
+        Intent intent = new Intent(this, ActivityB.class);
+        Uri deepLinkUri = Uri.parse("legacynavigation://example.com/activity_b/fragment_b2");
+        intent.setData(deepLinkUri);
+        startActivity(intent);
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        handleDeepLink();
+        deeplinkHelper.handleDeepLink(intent);
     }
 }
